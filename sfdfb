@@ -1,0 +1,50 @@
+import java.util.*;
+
+public class StringUtils {
+
+    // Переворачивает слова в строке
+    public static String reverseWords(String sentence) {
+        if (sentence == null || sentence.isBlank()) return sentence;
+        String[] words = sentence.trim().split("\\s+");
+        StringBuilder sb = new StringBuilder();
+        for (int i = words.length - 1; i >= 0; i--) {
+            sb.append(words[i]);
+            if (i > 0) sb.append(" ");
+        }
+        return sb.toString();
+    }
+
+    // Проверяет, является ли строка палиндромом
+    public static boolean isPalindrome(String s) {
+        if (s == null) return false;
+        String clean = s.toLowerCase().replaceAll("[^a-zа-я0-9]", "");
+        int left = 0, right = clean.length() - 1;
+        while (left < right) {
+            if (clean.charAt(left++) != clean.charAt(right--)) return false;
+        }
+        return true;
+    }
+
+    // Подсчёт частоты каждого символа
+    public static Map<Character, Integer> charFrequency(String s) {
+        Map<Character, Integer> freq = new LinkedHashMap<>();
+        if (s == null) return freq;
+        for (char c : s.toCharArray()) {
+            freq.merge(c, 1, Integer::sum);
+        }
+        return freq;
+    }
+
+    // Сокращает строку до нужной длины с многоточием
+    public static String truncate(String s, int maxLength) {
+        if (s == null || s.length() <= maxLength) return s;
+        return s.substring(0, Math.max(0, maxLength - 3)) + "...";
+    }
+
+    public static void main(String[] args) {
+        System.out.println(reverseWords("Привет мир Java"));         // Java мир Привет
+        System.out.println(isPalindrome("А роза упала на лапу Азора")); // true
+        System.out.println(charFrequency("hello"));                  // {h=1, e=1, l=2, o=1}
+        System.out.println(truncate("Очень длинная строка текста", 15)); // Очень длинна...
+    }
+}
